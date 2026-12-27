@@ -1,0 +1,27 @@
+--name:setup_load_funnel
+
+WITH steps AS(	
+	 
+	SELECT 1 AS step,'Home page' AS page,   SUM(reached_home)  AS users   FROM funnel
+
+	UNION ALL
+
+	SELECT 2 AS step,'Search page',         SUM(reached_search)           FROM funnel
+
+	UNION ALL
+ 
+	SELECT 3 AS step,'Payment page',        SUM(reached_payment)          FROM funnel
+
+	UNION ALL
+
+	SELECT 4 AS step,'Purchase confirmed',  SUM(purchased)                FROM funnel
+	)
+		SELECT 
+			step,
+			page,
+			users,
+			LAG(users) OVER(ORDER BY step) as customer_lag, 
+			ROUND(users*100.0/LAG(users) OVER(ORDER BY step),1) Pct_from_previous_step,
+			ROUND(users*100.0/FIRST_VALUE(users) OVER (ORDER BY step),2) pct_of_all_visitors
+		FROM steps
+		ORDER BY step;
