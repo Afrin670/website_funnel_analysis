@@ -1,0 +1,14 @@
+--name:Monthly_by_device
+--Step 5:split the monthly trend by device to find where the change came from.
+
+
+SELECT
+  DATETRUNC(MONTH,visit_date)                                 AS Month,
+  device,
+  COUNT(*)                                                    AS visitors,
+  ROUND(SUM(reached_search)  * 100.0  / COUNT(*),1)           AS home_to_search,
+  ROUND(SUM(reached_payment) * 100.0  /SUM(reached_search),1) AS search_to_payment
+  FROM funnel
+  GROUP BY DATETRUNC(MONTH,visit_date),device
+  ORDER BY Month,device
+
