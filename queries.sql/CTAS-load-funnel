@@ -9,7 +9,7 @@ SQL function used :
        - LEFT JOIN 
 */
 
-
+------------------------------------------------------------------------------------------------
 SELECT 
          u.user_id,
          u.date           AS  visit_date,
