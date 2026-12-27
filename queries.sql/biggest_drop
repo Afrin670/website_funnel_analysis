@@ -1,6 +1,19 @@
---biggest_drop
---STEP 2:Which step loses the most people? LAG compares each step with the one before.
+/*
+===========================================
+BIGGEST DROP
+===========================================
+---------------------------------------------------------------------------------------------------------------------
+Purpose:
+     - Which step loses the most people? LAG compares each step with the one before.
 
+SQL function used :
+   - Aggregate function:    SUM()
+   - String function:       CONCAT()
+   - SET operator:          UNION ALL
+   - Value windowfunction   LAG()
+   - CTE
+   - ORDER BY
+-------------------------------------------------------------------------------------------------------------------------
 WITH steps AS(	
 	
 	SELECT 1 AS step,  'Home page' AS page,  SUM(reached_home) AS users   FROM funnel
