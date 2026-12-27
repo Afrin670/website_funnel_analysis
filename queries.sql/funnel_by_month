@@ -1,0 +1,13 @@
+--name:funnel_by_month
+--step 4:did something change over time? Watch the search step
+
+
+SELECT
+DATETRUNC(MONTH,visit_date)                                    AS  MONTH,
+COUNT(*)                                                       AS visitors,
+ROUND(SUM(reached_search)  *100.0 / COUNT(*),1)                AS home_to_search,
+ROUND(SUM(reached_payment) *100.0 / SUM(reached_search),1)     AS search_to_payment,
+ROUND(SUM(purchased)       *100.0 / COUNT(*),2)                AS overall_conversion
+FROM funnel
+GROUP BY DATETRUNC(MONTH,visit_date)
+ORDER BY MONTH;
