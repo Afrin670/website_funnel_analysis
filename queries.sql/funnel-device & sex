@@ -1,5 +1,18 @@
---funnel_by_device
---STEP:3 Is the funnel difference on desktop and mobile?
+/*
+===================================================================
+           funnel_by_device & funnel_by_sex
+===================================================================
+
+Purpose:
+      - Is the funnel difference on desktop and mobile?
+      
+SQL function used:
+             - Aggregate function : SUM(),COUNT()
+             - Number function :    ROUND
+             - GROUP BY
+             - ORDER BY
+*/
+---------------------------------------------------------------------------
 
 SELECT 
      device,
