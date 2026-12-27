@@ -1,0 +1,36 @@
+--biggest_drop
+--STEP 2:Which step loses the most people? LAG compares each step with the one before.
+
+WITH steps AS(	
+	
+	SELECT 1 AS step,  'Home page' AS page,  SUM(reached_home) AS users   FROM funnel
+
+	UNION ALL
+
+	SELECT 2 AS step, 'Search page',        SUM(reached_search)           FROM funnel
+
+	UNION ALL
+ 
+	SELECT 3 AS step,'Payment page',         SUM(reached_payment)          FROM funnel
+
+	UNION ALL
+
+	SELECT 4 AS step,'Purchase confirmed',   SUM(purchased)                FROM funnel
+	),
+	transitions AS( 
+	     SELECT
+	     CONCAT(LAG(page) OVER (ORDER BY step),'->',page) AS transition,
+		 LAG(users) OVER (ORDER BY step)-users AS users_lost
+	FROM steps
+
+	)
+	SELECT 
+	     transition,
+		 users_lost
+	FROM transitions
+	WHERE users_lost IS NOT NULL
+	ORDER BY users_lost DESC;
+
+
+	
+	     
