@@ -3,10 +3,10 @@
      CTAS [Create table as select] AS funnel
 ======================================================
 Purpose:
-       Bringing 5 tables into table funnel as CTAS
+      - Bringing 5 tables into table funnel as CTAS
 
 SQL function used :
-       LEFT JOIN 
+       - LEFT JOIN 
 */
 
 
