@@ -1,4 +1,16 @@
- SELECT 
+/*
+======================================================
+     CTAS [Create table as select] AS funnel
+======================================================
+Purpose:
+       Bringing 5 tables into table funnel as CTAS
+
+SQL function used :
+       LEFT JOIN 
+*/
+
+
+SELECT 
          u.user_id,
          u.date           AS  visit_date,
          u.device,
