@@ -1,0 +1,26 @@
+--funnel_by_device
+--STEP:3 Is the funnel difference on desktop and mobile?
+
+SELECT 
+     device,
+     COUNT(*)                                                   AS visitors,
+     ROUND(SUM(reached_search)  *100.0/SUM(reached_home),1)     AS home_to_search_pct,
+     ROUND(SUM(reached_payment) *100.0/SUM(reached_search),1)   AS search_to_payment_pct,
+     ROUND(SUM(purchased)       *100.0/SUM(reached_payment),1)     AS payment_to_search_pct,
+     ROUND(SUM(purchased)       *100.0/COUNT(*),2)   AS overall_conversion_pct
+FROM funnel
+GROUP BY device 
+ORDER BY overall_conversion_pct DESC
+
+-------------------------------------------------
+--funnel_sex
+SELECT 
+     sex,
+     COUNT(*)                                                   AS visitors,
+     ROUND(SUM(reached_search)  *100.0/SUM(reached_home),1)     AS home_to_search_pct,
+     ROUND(SUM(reached_payment) *100.0/SUM(reached_search),1)   AS search_to_payment_pct,
+     ROUND(SUM(purchased)       *100.0/SUM(reached_payment),1)     AS payment_to_search_pct,
+     ROUND(SUM(purchased)       *100.0/COUNT(*),2)   AS overall_conversion_pct
+FROM funnel
+GROUP BY sex 
+ORDER BY overall_conversion_pct DESC
