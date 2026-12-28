@@ -10,7 +10,7 @@ SQL function used :
    - Aggregate function:    SUM()
    - String function:       CONCAT()
    - SET operator:          UNION ALL
-   - Value windowfunction   LAG()
+   - Value window function   LAG()
    - CTE
    - ORDER BY
    
