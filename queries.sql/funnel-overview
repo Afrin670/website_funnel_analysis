@@ -1,6 +1,11 @@
+/*
 -----------------------------------------------------------
         setup_load_funnel
 -----------------------------------------------------------
+
+Purpose:
+      
+
 WITH steps AS(	
 	 
 	SELECT 1 AS step,'Home page' AS page,   SUM(reached_home)  AS users   FROM funnel
