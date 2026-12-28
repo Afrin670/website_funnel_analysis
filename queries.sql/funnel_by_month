@@ -1,6 +1,16 @@
---name:funnel_by_month
---step 4:did something change over time? Watch the search step
+/*
+-----------------------------------------------------------
+        funnel_by_month
+-----------------------------------------------------------
 
+Purpose:
+   - did something change over time? Watch the search step
+   
+SQL function used:
+   - DATETRUNC()
+   - COUNT()
+-----------------------------------------------------------
+*/
 
 SELECT
 DATETRUNC(MONTH,visit_date)                                    AS  MONTH,
