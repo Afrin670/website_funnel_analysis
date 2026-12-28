@@ -1,6 +1,16 @@
---name:Monthly_by_device
---Step 5:split the monthly trend by device to find where the change came from.
+/*
+-------------------------------------------------------------------------------
+               Monthly_by_device
+-------------------------------------------------------------------------------
+Purpose:
+      split the monthly trend by device to find where the change came from.
 
+SQL function used:
+      - DATETRUNC()
+      - SUM()
+      - COUNT()
+-------------------------------------------------------------------------------
+*/
 
 SELECT
   DATETRUNC(MONTH,visit_date)                                 AS Month,
