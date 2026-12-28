@@ -21,7 +21,7 @@ WITH steps AS(
 			page,
 			users,
 			LAG(users) OVER(ORDER BY step) as customer_lag, 
-			ROUND(users*100.0/LAG(users) OVER(ORDER BY step),1) Pct_from_previous_step,
-			ROUND(users*100.0/FIRST_VALUE(users) OVER (ORDER BY step),2) pct_of_all_visitors
+			ROUND(users * 100.0 / LAG(users) OVER(ORDER BY step),1) Pct_from_previous_step,
+			ROUND(users * 100.0 / FIRST_VALUE(users) OVER (ORDER BY step),2) pct_of_all_visitors
 		FROM steps
 		ORDER BY step;
