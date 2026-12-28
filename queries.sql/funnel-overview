@@ -4,7 +4,13 @@
 -----------------------------------------------------------
 
 Purpose:
+       how many users reach each step, and what % move on from the step before?
       
+SQL function used:
+        - Value window function: LAG(),FIRST_VALUE()
+		- ROUND()
+-----------------------------------------------------------------------------------------
+*/
 
 WITH steps AS(	
 	 
